@@ -292,6 +292,46 @@
       transform: scale(1.06);
       will-change: opacity, transform;
     }
+    /* Desktop-Only Fixed Liquid Glass Navbar (min-width: 1024px) */
+    @media (min-width: 1024px) {
+      body {
+        padding-top: 80px;
+      }
+      #main-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: rgba(250, 248, 245, 0.72);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 32px rgba(28, 25, 23, 0.06);
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #main-header .header-inner {
+        transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #main-header.is-scrolled {
+        background: rgba(250, 248, 245, 0.84);
+        backdrop-filter: blur(24px) saturate(200%);
+        -webkit-backdrop-filter: blur(24px) saturate(200%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 36px rgba(28, 25, 23, 0.09);
+      }
+      #main-header.is-scrolled .header-inner {
+        height: 68px;
+      }
+      #accueil,
+      #services,
+      #art-du-detail,
+      #notre-equipe,
+      #galerie,
+      #avis,
+      #contact {
+        scroll-margin-top: 80px;
+      }
+    }
   </style>
 </head>
 <body data-initial-section="avis" class="font-sans antialiased selection:bg-champagne/20 selection:text-charcoal">
@@ -299,7 +339,7 @@
   <!-- ========================================================================
        1. ANIMATED SPLASH SCREEN (EXACT RECREATION OF DODOCHKA EVENT LOGO)
        ======================================================================== -->
-  <div id="splash-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF8F5] px-4 transition-opacity duration-500" style="touch-action: none;" dir="ltr">
+  <div id="splash-overlay" class="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[#FAF8F5] px-4 transition-opacity duration-500" style="touch-action: none;" dir="ltr">
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
       <div class="h-[420px] w-[420px] rounded-full bg-champagne/10 blur-3xl"></div>
     </div>
@@ -391,7 +431,7 @@
        STICKY HEADER (NO WHATSAPP BUTTON IN HEADER — CLEAN LOGO + NAV + FR/AR)
        ======================================================================== -->
   <header id="main-header" class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-stone-border/80 transition-all duration-300">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+    <div class="header-inner max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
       <!-- Brand Logo Target + Replay Intro -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <a href="/" id="header-logo-target" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none" aria-label="Dodochka Event — Accueil">
@@ -1190,7 +1230,7 @@
   <!-- ========================================================================
        FULLSCREEN MOBILE-FIRST VIDEO MODAL (100dvh, LAZY INJECT & DESTROY)
        ======================================================================== -->
-  <div id="video-modal" class="fixed inset-0 z-50 hidden bg-charcoal/95 backdrop-blur-md flex flex-col items-center justify-center p-4" style="height: 100dvh;" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+  <div id="video-modal" class="fixed inset-0 z-[1000] hidden bg-charcoal/95 backdrop-blur-md flex flex-col items-center justify-center p-4" style="height: 100dvh;" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
     <div class="w-full max-w-2xl flex items-center justify-between mb-3 text-white">
       <div class="min-w-0 pr-4">
         <span id="video-modal-cat" class="text-[10px] uppercase tracking-[0.2em] text-champagne-light block"></span>
@@ -1211,7 +1251,7 @@
   <!-- ========================================================================
        PHOTO LIGHTBOX MODAL
        ======================================================================== -->
-  <div id="photo-modal" class="fixed inset-0 z-50 hidden bg-charcoal/95 backdrop-blur-md flex items-center justify-center p-4" style="height: 100dvh;" role="dialog" aria-modal="true">
+  <div id="photo-modal" class="fixed inset-0 z-[1000] hidden bg-charcoal/95 backdrop-blur-md flex items-center justify-center p-4" style="height: 100dvh;" role="dialog" aria-modal="true">
     <button id="photo-modal-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-champagne text-white flex items-center justify-center transition-colors" aria-label="Fermer la photo">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -2078,6 +2118,16 @@
 
       // Hash-Free Smooth Anchor Navigation
       initHashFreeNavigation();
+
+      // Desktop Liquid Glass scroll state
+      const mainHeader = document.getElementById("main-header");
+      if (mainHeader) {
+        const syncHeaderScroll = () => {
+          mainHeader.classList.toggle("is-scrolled", window.scrollY > 20);
+        };
+        syncHeaderScroll();
+        window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+      }
     });
 
     const HERO_SLIDES = [
