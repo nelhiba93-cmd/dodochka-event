@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page introuvable | Dodochka Event</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#C99A4E" />
+  <link rel="icon" type="image/jpeg" href="/assets/images/dodochka-event.jpg" />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans + Arabic (Amiri & Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              DEFAULT: '#FAF8F5',
+              warm: '#F4EFE8',
+              card: '#FFFFFF',
+            },
+            charcoal: {
+              DEFAULT: '#1D1D1F',
+              muted: '#5C5852',
+              subtle: '#8A847C',
+            },
+            champagne: {
+              DEFAULT: '#C99A4E',
+              light: '#E2BE7E',
+              dark: '#A87B32',
+              soft: 'rgba(201, 154, 78, 0.12)',
+            },
+            stone: {
+              border: '#EAE3D9',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            arDisplay: ['Amiri', 'serif'],
+            arSans: ['Tajawal', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 14px 40px -12px rgba(29, 29, 31, 0.06)',
+            'gold-soft': '0 20px 50px -15px rgba(201, 154, 78, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #FAF8F5;
+      color: #1D1D1F;
+    }
+    html[lang="ar"] body {
+      font-family: 'Tajawal', sans-serif;
+    }
+    html[lang="ar"] .font-display,
+    html[lang="ar"] .font-serif {
+      font-family: 'Amiri', serif;
+      letter-spacing: 0 !important;
+    }
+    html[lang="ar"] .ar-no-track {
+      letter-spacing: 0 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-sans antialiased selection:bg-champagne/20 selection:text-charcoal">
+
+  <!-- Top Header with Centered Brand Logo & Language Toggle -->
+  <header class="w-full border-b border-stone-border/80 bg-white/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 relative flex items-center justify-center">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none" aria-label="Dodochka Event — Accueil">
+        <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-500 group-hover:scale-105" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#C99A4E" stroke-width="1.4" stroke-dasharray="4 3" />
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#E2BE7E" stroke-width="0.9" />
+          <g fill="#C99A4E">
+            <circle cx="60" cy="10" r="2.3" />
+            <circle cx="60" cy="110" r="2.3" />
+            <circle cx="10" cy="60" r="2.3" />
+            <circle cx="110" cy="60" r="2.3" />
+            <circle cx="25" cy="25" r="2" />
+            <circle cx="95" cy="25" r="2" />
+            <circle cx="25" cy="95" r="2" />
+            <circle cx="95" cy="95" r="2" />
+          </g>
+          <circle cx="53" cy="61" r="13" fill="none" stroke="#C99A4E" stroke-width="2.8" />
+          <circle cx="67" cy="61" r="13" fill="none" stroke="#C99A4E" stroke-width="2.8" />
+          <polygon points="72,44 76,40 81,40 85,44 78.5,50" fill="#FAF8F5" stroke="#C99A4E" stroke-width="1.3" />
+        </svg>
+
+        <div class="flex flex-col text-left" dir="ltr">
+          <span class="font-display text-sm sm:text-lg font-semibold tracking-[0.2em] text-charcoal leading-tight">
+            DODOCHKA
+          </span>
+          <span class="font-display text-[9px] sm:text-[10px] tracking-[0.36em] text-champagne font-medium mt-0.5">
+            EVENT
+          </span>
+        </div>
+      </a>
+
+      <button id="lang-toggle-btn" type="button" aria-label="Changer de langue" class="absolute right-4 sm:right-6 lg:right-8 w-9 h-9 rounded-full bg-ivory border border-stone-border hover:border-champagne text-charcoal hover:text-champagne-dark text-xs font-semibold flex items-center justify-center transition-colors">
+        AR
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered Luxury 404 Content -->
+  <main class="relative flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="h-[420px] w-[420px] rounded-full bg-champagne/[0.08] blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-2xl w-full mx-auto bg-white rounded-3xl border border-stone-border shadow-gold-soft p-8 sm:p-12 text-center">
+      <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-ivory border border-stone-border mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+        <span data-i18n="badge_404" class="text-[11px] font-medium uppercase tracking-[0.24em] text-champagne-dark ar-no-track">
+          ERREUR 404
+        </span>
+      </div>
+
+      <h1 data-i18n="title_404" class="font-serif italic text-3xl sm:text-5xl text-charcoal leading-tight">
+        Cette page semble s'être éclipsée...
+      </h1>
+
+      <p data-i18n="desc_404" class="mt-5 text-sm sm:text-base text-charcoal-muted font-light leading-relaxed max-w-xl mx-auto">
+        Le lien que vous avez suivi n'existe plus ou a été déplacé. Laissez-nous vous guider vers l'organisation de votre événement d'exception.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/" data-i18n="btn_home" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#C99A4E] via-[#D8AD64] to-[#A87B32] text-white text-xs font-semibold uppercase tracking-[0.18em] ar-no-track hover:brightness-105 transition-all shadow-gold-soft">
+          Retour à l'accueil
+        </a>
+        <a href="https://wa.me/212775795332?text=Bonjour%20Dodochka%20Event%20!" target="_blank" rel="noopener noreferrer" aria-label="Contacter Dodochka Event sur WhatsApp" data-i18n="btn_whatsapp" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-charcoal border border-champagne/70 text-xs font-medium uppercase tracking-[0.18em] ar-no-track hover:border-champagne hover:bg-ivory transition-all">
+          Nous contacter sur WhatsApp
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-10 bg-ivory border-t border-stone-border text-center">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-charcoal-subtle" dir="ltr">
+        <p>
+          &copy; <span id="current-year"></span> Dodochka Event — 53 Bd de Bordeaux, Casablanca.
+        </p>
+        <p class="opacity-90">
+          Made with ❤️ by <a href="https://vintro.dev" target="_blank" rel="noopener noreferrer" aria-label="Site web créé par Vintro.dev" class="font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline underline-offset-4 inline-block hover:-translate-y-0.5 transition-all duration-200">Vintro.dev</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n404 = {
+      fr: {
+        docTitle: "404 — Page introuvable | Dodochka Event",
+        badge_404: "ERREUR 404",
+        title_404: "Cette page semble s'être éclipsée...",
+        desc_404: "Le lien que vous avez suivi n'existe plus ou a été déplacé. Laissez-nous vous guider vers l'organisation de votre événement d'exception.",
+        btn_home: "Retour à l'accueil",
+        btn_whatsapp: "Nous contacter sur WhatsApp"
+      },
+      ar: {
+        docTitle: "404 — الصفحة غير موجودة | Dodochka Event",
+        badge_404: "خطأ 404",
+        title_404: "يبدو أن هذه الصفحة غير موجودة...",
+        desc_404: "الرابط الذي طلبته غير متوفر أو تم نقله. يسعدنا مرافقتكم لتنظيم مناسبتكم الخاصة بأرقى التفاصيل.",
+        btn_home: "العودة إلى الرئيسية",
+        btn_whatsapp: "تواصل معنا عبر واتساب"
+      }
+    };
+
+    let currentLang = "fr";
+
+    function apply404Lang(lang) {
+      currentLang = lang;
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      const dict = i18n404[lang] || i18n404.fr;
+      document.title = dict.docTitle;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const btn = document.getElementById("lang-toggle-btn");
+      if (btn) btn.textContent = lang === "fr" ? "AR" : "FR";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("current-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "ar") {
+        apply404Lang("ar");
+      }
+
+      document.getElementById("lang-toggle-btn")?.addEventListener("click", () => {
+        apply404Lang(currentLang === "fr" ? "ar" : "fr");
+      });
+    });
+  </script>
+</body>
+</html>

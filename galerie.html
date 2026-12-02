@@ -78,7 +78,9 @@
           ],
           "sameAs": [
             "https://www.instagram.com/dodochka_event",
-            "https://www.tiktok.com/@dodochka2"
+            "https://www.tiktok.com/@dodochka2",
+            "https://www.facebook.com/61553827725873",
+            "https://ma.linkedin.com/in/dodochka-event-27b669386"
           ],
           "knowsLanguage": ["French", "Arabic"],
           "hasOfferCatalog": {
@@ -1044,6 +1046,11 @@
                     <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.5-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3H10v8h3.5z" />
                   </svg>
                 </a>
+                <a href="https://ma.linkedin.com/in/dodochka-event-27b669386" target="_blank" rel="noopener noreferrer" aria-label="Dodochka Event sur LinkedIn" title="LinkedIn Dodochka Event" class="w-11 h-11 rounded-full bg-white border border-stone-border hover:border-champagne text-charcoal hover:text-champagne-dark flex items-center justify-center transition-colors shadow-soft">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
               </div>
             </div>
 
@@ -1162,12 +1169,19 @@
         <span>•</span>
         <a href="https://www.facebook.com/61553827725873" target="_blank" rel="noopener noreferrer" aria-label="Facebook Dodochka Event" class="hover:text-champagne transition-colors">Facebook</a>
         <span>•</span>
+        <a href="https://ma.linkedin.com/in/dodochka-event-27b669386" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Dodochka Event" class="hover:text-champagne transition-colors">LinkedIn</a>
+        <span>•</span>
         <a href="https://www.google.com/maps/place/Dodochka+event/@33.5964585,-7.62962,939m/data=!3m2!1e3!4b1!4m6!3m5!1s0xda7d300363b68f3:0xcb6657cd92ba4514!8m2!3d33.5964541!4d-7.6270451!16s%2Fg%2F11xn3xlhrz" target="_blank" rel="noopener noreferrer" aria-label="Localisation Google Maps Dodochka Event Casablanca" class="hover:text-champagne transition-colors">Google Maps</a>
       </div>
 
-      <p class="mt-6 text-[11px] text-charcoal-subtle">
-        © <span id="current-year"></span> Dodochka Event — 53 Bd de Bordeaux, Casablanca.
-      </p>
+      <div class="mt-8 pt-5 border-t border-stone-border/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-charcoal-subtle" dir="ltr">
+        <p>
+          &copy; <span id="current-year"></span> Dodochka Event — 53 Bd de Bordeaux, Casablanca.
+        </p>
+        <p class="opacity-90">
+          Made with ❤️ by <a href="https://vintro.dev" target="_blank" rel="noopener noreferrer" aria-label="Site web créé par Vintro.dev" class="font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline underline-offset-4 inline-block hover:-translate-y-0.5 transition-all duration-200">Vintro.dev</a>
+        </p>
+      </div>
     </div>
   </footer>
 
@@ -2186,7 +2200,28 @@
       }
     }
 
+    function setActiveNavLink(activePath) {
+      document.querySelectorAll("header nav a[href^='/'], #mobile-menu nav a[href^='/']").forEach((link) => {
+        const linkPath = normalizeRoutePath(link.getAttribute("href"));
+        if (linkPath === activePath) {
+          link.classList.add("text-champagne", "font-semibold");
+          link.classList.remove("text-charcoal-muted");
+        } else {
+          link.classList.remove("text-champagne", "font-semibold");
+        }
+      });
+    }
+
     function initHashFreeNavigation() {
+      let isProgrammaticScroll = false;
+      let scrollUnlockTimer = null;
+
+      const lockScrollSpy = (ms = 900) => {
+        isProgrammaticScroll = true;
+        if (scrollUnlockTimer) clearTimeout(scrollUnlockTimer);
+        scrollUnlockTimer = setTimeout(() => { isProgrammaticScroll = false; }, ms);
+      };
+
       // Intercept all internal clean-path links
       document.querySelectorAll('a[href^="/"]').forEach((anchor) => {
         const href = anchor.getAttribute("href");
@@ -2195,43 +2230,69 @@
 
         anchor.addEventListener("click", (e) => {
           e.preventDefault();
+          lockScrollSpy(900);
           const currentPath = normalizeRoutePath(window.location.pathname);
           if (currentPath !== path || window.location.hash) {
             window.history.pushState({ path }, "", path + window.location.search);
           }
           updateRouteMeta(path);
+          setActiveNavLink(path);
           scrollToRoute(path, "smooth");
         });
       });
 
       // Handle browser Back / Forward buttons
       window.addEventListener("popstate", () => {
+        lockScrollSpy(900);
         const path = normalizeRoutePath(window.location.pathname);
         updateRouteMeta(path);
+        setActiveNavLink(path);
         scrollToRoute(path, "smooth");
       });
 
       // Initial load: strip any legacy #hash or honor data-initial-section / clean path
       const initialAttr = document.body.getAttribute("data-initial-section");
+      let startPath = "/";
       if (window.location.hash) {
         const hashKey = decodeURIComponent(window.location.hash.slice(1));
-        const mappedPath = HASH_TO_ROUTE[hashKey] || "/";
-        window.history.replaceState({ path: mappedPath }, "", mappedPath + window.location.search);
-        updateRouteMeta(mappedPath);
-        requestAnimationFrame(() => scrollToRoute(mappedPath, "smooth"));
+        startPath = HASH_TO_ROUTE[hashKey] || "/";
+        window.history.replaceState({ path: startPath }, "", startPath + window.location.search);
       } else if (initialAttr && ROUTES["/" + initialAttr]) {
-        const cleanPath = "/" + initialAttr;
-        if (window.location.pathname !== cleanPath) {
-          window.history.replaceState({ path: cleanPath }, "", cleanPath + window.location.search);
+        startPath = "/" + initialAttr;
+        if (window.location.pathname !== startPath) {
+          window.history.replaceState({ path: startPath }, "", startPath + window.location.search);
         }
-        updateRouteMeta(cleanPath);
-        requestAnimationFrame(() => scrollToRoute(cleanPath, "smooth"));
       } else {
-        const path = normalizeRoutePath(window.location.pathname);
-        updateRouteMeta(path);
-        if (path !== "/") {
-          requestAnimationFrame(() => scrollToRoute(path, "smooth"));
-        }
+        startPath = normalizeRoutePath(window.location.pathname);
+      }
+
+      updateRouteMeta(startPath);
+      setActiveNavLink(startPath);
+      if (startPath !== "/") {
+        lockScrollSpy(1000);
+        requestAnimationFrame(() => scrollToRoute(startPath, "smooth"));
+      }
+
+      // Scroll-spy: highlight active navbar link & cleanly sync URL without #
+      const sectionIds = ["accueil", "services", "art-du-detail", "notre-equipe", "galerie", "avis", "contact"];
+      if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver((entries) => {
+          if (isProgrammaticScroll) return;
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const path = HASH_TO_ROUTE[entry.target.id] || "/";
+            setActiveNavLink(path);
+            if (normalizeRoutePath(window.location.pathname) !== path) {
+              window.history.replaceState({ path }, "", path + window.location.search);
+              updateRouteMeta(path);
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) spy.observe(el);
+        });
       }
     }
   </script>
