@@ -284,11 +284,12 @@
       opacity: 0;
       transform: scale(1);
       transition: opacity 1.2s ease-in-out, transform 5.2s ease-out;
-      will-change: opacity, transform;
+      
     }
-    .hero-slide.is-active {
+        .hero-slide.is-active {
       opacity: 1;
       transform: scale(1.06);
+      will-change: opacity, transform;
     }
   </style>
 </head>
@@ -297,12 +298,12 @@
   <!-- ========================================================================
        1. ANIMATED SPLASH SCREEN (EXACT RECREATION OF DODOCHKA EVENT LOGO)
        ======================================================================== -->
-  <div id="splash-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF8F5] px-4 transition-opacity duration-700" dir="ltr">
+  <div id="splash-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF8F5] px-4 transition-opacity duration-500" style="touch-action: none;" dir="ltr">
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
       <div class="h-[420px] w-[420px] rounded-full bg-champagne/10 blur-3xl"></div>
     </div>
 
-    <div id="intro-logo-stage" class="relative z-10 flex flex-col items-center justify-center text-center transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]">
+    <div id="intro-logo-stage" class="relative z-10 flex flex-col items-center justify-center text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
       <svg id="splash-logo-svg" viewBox="0 0 420 420" class="w-[280px] sm:w-[350px] md:w-[390px] h-auto overflow-visible" aria-label="Logo Dodochka Event">
         <defs>
           <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1028,7 +1029,7 @@
               </div>
 
               <!-- Social Links (Circular Icon-Only Buttons) -->
-              <div class="mt-6 flex items-center gap-3">
+              <div class="mt-6 flex justify-center items-center w-full gap-4">
                 <a href="https://www.instagram.com/dodochka_event" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dodochka_event" title="Instagram @dodochka_event" class="w-11 h-11 rounded-full bg-white border border-stone-border hover:border-champagne text-charcoal hover:text-champagne-dark flex items-center justify-center transition-colors shadow-soft">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -1811,30 +1812,61 @@
       introTimers = [];
     }
 
+    let pendingPostSplashAction = null;
+
+    function lockPageScroll() {
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    }
+
+    function unlockPageScroll() {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
     function finishSplashTransition() {
       clearIntroTimers();
       const splash = document.getElementById("splash-overlay");
       const stage = document.getElementById("intro-logo-stage");
       const target = document.getElementById("header-logo-target");
-      if (!splash || splash.classList.contains("hidden")) return;
+      if (!splash || splash.classList.contains("hidden")) {
+        unlockPageScroll();
+        if (typeof pendingPostSplashAction === "function") {
+          const fn = pendingPostSplashAction;
+          pendingPostSplashAction = null;
+          fn();
+        }
+        return;
+      }
 
       if (stage && target) {
+        stage.style.willChange = "transform, opacity";
         const sRect = stage.getBoundingClientRect();
         const tRect = target.getBoundingClientRect();
         const dx = (tRect.left + tRect.width / 2) - (sRect.left + sRect.width / 2);
         const dy = (tRect.top + tRect.height / 2) - (sRect.top + sRect.height / 2);
-        stage.style.transform = `translate(${dx}px, ${dy}px) scale(0.18)`;
+        stage.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.18)`;
         stage.style.opacity = "0";
       }
 
       splash.style.opacity = "0";
       splash.style.pointerEvents = "none";
-      document.body.style.overflow = "";
 
-      setTimeout(() => { splash.classList.add("hidden"); }, 750);
+      setTimeout(() => {
+        splash.classList.add("hidden");
+        splash.style.display = "none";
+        splash.style.touchAction = "";
+        if (stage) stage.style.willChange = "auto";
+        unlockPageScroll();
+        if (typeof pendingPostSplashAction === "function") {
+          const fn = pendingPostSplashAction;
+          pendingPostSplashAction = null;
+          requestAnimationFrame(fn);
+        }
+      }, 520);
     }
 
-    function playSplashIntro() {
+    function playSplashIntro(fastMode = false) {
       clearIntroTimers();
       const splash = document.getElementById("splash-overlay");
       const stage = document.getElementById("intro-logo-stage");
@@ -1844,13 +1876,15 @@
       const textGroup = document.getElementById("brand-text-group");
       if (!splash) return;
 
+      lockPageScroll();
       splash.classList.remove("hidden", "splash-active");
+      splash.style.display = "flex";
       splash.style.opacity = "1";
       splash.style.pointerEvents = "auto";
-      document.body.style.overflow = "hidden";
+      splash.style.touchAction = "none";
 
       if (stage) {
-        stage.style.transform = "translate(0px, 0px) scale(1)";
+        stage.style.transform = "translate3d(0px, 0px, 0) scale(1)";
         stage.style.opacity = "1";
       }
       if (rings) rings.classList.add("opacity-0");
@@ -1860,23 +1894,29 @@
 
       buildBotanicalWreath();
 
-      introTimers.push(setTimeout(() => {
-        splash.classList.add("splash-active");
-        if (rings) rings.classList.remove("opacity-0");
-      }, 550));
-
-      introTimers.push(setTimeout(() => {
-        if (diamond) diamond.classList.remove("opacity-0");
-        if (sparkles) sparkles.classList.remove("opacity-0");
-      }, 1150));
-
-      introTimers.push(setTimeout(() => {
-        if (textGroup) textGroup.classList.remove("opacity-0", "translate-y-2");
-      }, 1550));
-
-      introTimers.push(setTimeout(() => {
-        finishSplashTransition();
-      }, 3300));
+      if (fastMode) {
+        introTimers.push(setTimeout(() => {
+          splash.classList.add("splash-active");
+          if (rings) rings.classList.remove("opacity-0");
+          if (diamond) diamond.classList.remove("opacity-0");
+          if (sparkles) sparkles.classList.remove("opacity-0");
+          if (textGroup) textGroup.classList.remove("opacity-0", "translate-y-2");
+        }, 120));
+        introTimers.push(setTimeout(() => finishSplashTransition(), 800));
+      } else {
+        introTimers.push(setTimeout(() => {
+          splash.classList.add("splash-active");
+          if (rings) rings.classList.remove("opacity-0");
+        }, 220));
+        introTimers.push(setTimeout(() => {
+          if (diamond) diamond.classList.remove("opacity-0");
+          if (sparkles) sparkles.classList.remove("opacity-0");
+        }, 550));
+        introTimers.push(setTimeout(() => {
+          if (textGroup) textGroup.classList.remove("opacity-0", "translate-y-2");
+        }, 780));
+        introTimers.push(setTimeout(() => finishSplashTransition(), 1500));
+      }
     }
 
     // ------------------------------------------------------------------------
@@ -1896,7 +1936,8 @@
       const yearEl = document.getElementById("current-year");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      playSplashIntro();
+      const isSubRouteOnLoad = Boolean(document.body.getAttribute("data-initial-section")) || (window.location.pathname !== "/" && window.location.pathname !== "/index.html") || Boolean(window.location.hash);
+      playSplashIntro(isSubRouteOnLoad);
       renderVideoGrid();
       renderPhotoGrid();
 
@@ -2269,8 +2310,10 @@
       updateRouteMeta(startPath);
       setActiveNavLink(startPath);
       if (startPath !== "/") {
-        lockScrollSpy(1000);
-        requestAnimationFrame(() => scrollToRoute(startPath, "smooth"));
+        pendingPostSplashAction = () => {
+          lockScrollSpy(1000);
+          scrollToRoute(startPath, "smooth");
+        };
       }
 
       // Scroll-spy: highlight active navbar link & cleanly sync URL without #
