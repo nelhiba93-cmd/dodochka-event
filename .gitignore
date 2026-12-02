@@ -1,3 +1,9 @@
+# Ignore raw source media, local video dumps, and draft HTML files
 Source/
 vvideos/
 dodochka_event_luxury_floral_event_boutique_1.html
+*.draft.html
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db

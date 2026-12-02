@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Source/
+Disallow: /vvideos/
+
+Sitemap: https://dodochka-event.com/sitemap.xml
