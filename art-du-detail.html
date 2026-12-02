@@ -108,6 +108,7 @@
   </script>
 
   <link rel="icon" type="image/jpeg" href="assets/images/dodochka-event.jpg" />
+  <link rel="preload" as="image" href="assets/images/hero-event.jpg" fetchpriority="high" />
 
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans + Arabic (Amiri & Tajawal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2088,6 +2089,44 @@
       { src: "assets/images/gallery-mariage-12.jpg", alt: "Salle de réception mariage d'exception à Casablanca - Dodochka Event | قاعة استقبال وحفلات زفاف بالدار البيضاء" }
     ];
 
+    function attachSmoothImageLoader(root = document) {
+      const imgs = root.querySelectorAll("img:not(.hero-slide):not(#photo-modal-img)");
+      if (!imgs.length) return;
+
+      imgs.forEach((img) => {
+        if (img.dataset.smoothBound) return;
+        img.dataset.smoothBound = "1";
+        img.classList.add("smooth-img");
+
+        const markLoaded = () => img.classList.add("is-loaded");
+        if (img.complete && img.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          img.addEventListener("load", markLoaded, { once: true });
+          img.addEventListener("error", () => { img.style.opacity = "0"; }, { once: true });
+        }
+      });
+
+      if ("IntersectionObserver" in window) {
+        const preloader = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const img = entry.target;
+            if (img.getAttribute("loading") === "lazy") {
+              img.setAttribute("loading", "eager");
+            }
+            preloader.unobserve(img);
+          });
+        }, { rootMargin: "300px 0px" });
+
+        imgs.forEach((img) => {
+          if (img.getAttribute("loading") === "lazy") {
+            preloader.observe(img);
+          }
+        });
+      }
+    }
+
     function initHeroSlideshow() {
       const frame = document.getElementById("hero-slideshow-frame");
       const track = document.getElementById("hero-slides-track");
@@ -2099,7 +2138,7 @@
         const img = document.createElement("img");
         img.src = slide.src;
         img.alt = slide.alt;
-        img.loading = "lazy";
+        img.loading = "eager";
         img.decoding = "async";
         img.className = "hero-slide";
         img.onerror = function () { this.style.opacity = "0"; };
